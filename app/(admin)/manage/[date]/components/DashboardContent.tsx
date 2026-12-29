@@ -35,7 +35,6 @@ export function DashboardContent({
 
     const today = new Date(date);
 
-    // 以下沿用原本的統計邏輯
     const data: MetricsData = {
         classcount: +config.classesPerGrade * 3,
         classespergrade: +config.classesPerGrade,
