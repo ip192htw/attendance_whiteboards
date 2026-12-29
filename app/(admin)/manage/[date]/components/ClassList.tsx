@@ -29,10 +29,10 @@ export function ClassTable({ reports }: ClassTableProps) {
   ];
 
   const [selectedGrade, setSelectedGrade] = useState<string>("全部");
-  const [filterNotReported, setFilterNotReported] = useState<boolean>(true);
+  const [filterReported, setFilterReported] = useState<boolean>(false);
 
   const filteredClasses = reports.filter((report) => {
-    if (!filterNotReported && report.absentCount < 0) {
+    if (!filterReported && report.absentCount < 0) {
       return false;
     }
 
@@ -70,8 +70,8 @@ export function ClassTable({ reports }: ClassTableProps) {
         </div>
         <div className="flex items-center justify-between gap-1.5">
           <Toggle
-            checked={filterNotReported}
-            onChange={setFilterNotReported}
+            checked={filterReported}
+            onChange={setFilterReported}
             label="切換是否顯示未回報班級"
             className="h-6.5 w-12 "
             thumbClassName="h-[20px] w-[20px] shadow-sm"
